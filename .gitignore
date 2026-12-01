@@ -1,0 +1,6 @@
+# ignore all .txt files (puzzle inputs)
+*.txt
+
+# ignore all .dart_tool directories
+.dart_tool/
+pubspec.lock
