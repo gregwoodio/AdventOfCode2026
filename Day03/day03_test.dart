@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 import 'day03.dart';
 
 void main() {
-  group('day 02', () {
+  group('day 03', () {
     test('part 1', () {
       var testCases = [
         [
