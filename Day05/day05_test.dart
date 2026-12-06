@@ -82,5 +82,11 @@ void main() {
 
       expect(part1(input), 4268);
     });
+
+    test('part 2', () {
+      var input = '[9] [*9] [/2] [1->9] [oct] [bksp]';
+
+      expect(part2(input), 35332647);
+    });
   });
 }

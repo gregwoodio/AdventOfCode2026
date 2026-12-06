@@ -4,6 +4,7 @@ Future<void> main() async {
   final input = await File('Day05/day05_input.txt').readAsLines();
   print('Day 05');
   print('Part 1: ${part1(input.first)}');
+  print('Part 2: ${part2(input.first)}');
 }
 
 int part1(String input) {
@@ -29,6 +30,47 @@ int part1(String input) {
     }
 
     results.add(value);
+  }
+
+  return results.reduce((a, b) => a + b);
+}
+
+class State {
+  final int value;
+  final String instruction;
+
+  State(this.instruction, this.value);
+}
+
+int part2(String input) {
+  final List<String> inst = input.split(' ');
+  final Set<int> results = {0};
+  List<State> queue = <State>[];
+
+  var enqueueAllInstructions = (int value) {
+    queue.addAll(inst.map((i) => State(i, value)));
+  };
+
+  enqueueAllInstructions(0);
+
+  while (queue.isNotEmpty) {
+    var state = queue.first;
+    queue = queue.sublist(1);
+
+    var value = processInstruction(state.instruction, state.value);
+
+    if (value >= 10000) {
+      // Only 4 digit numbers allowed
+      continue;
+    }
+
+    if (results.contains(value)) {
+      // Already seen
+      continue;
+    }
+
+    results.add(value);
+    enqueueAllInstructions(value);
   }
 
   return results.reduce((a, b) => a + b);
